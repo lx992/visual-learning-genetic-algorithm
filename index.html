@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الگوریتم ژنتیک - آموزش تعاملی</title>
+    
+    <!-- Vazir Font -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" type="text/css" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-dna me-2"></i>
+                    الگوریتم ژنتیک
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#intro">معرفی</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#demo">نمایش</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tutorial">آموزش</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section id="intro" class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center min-vh-100">
+                        <div class="col-lg-6">
+                            <h1 class="display-4 fw-bold mb-4 animate-fade-in">
+                                الگوریتم ژنتیک
+                                <span class="text-primary">تعاملی</span>
+                            </h1>
+                            <p class="lead mb-4 animate-fade-in-delay">
+                                با استفاده از الگوریتم ژنتیک، بهینه‌سازی مسائل پیچیده را به صورت بصری و تعاملی یاد بگیرید.
+                            </p>
+                            <div class="animate-fade-in-delay-2">
+                                <button @click="startDemo" class="btn btn-primary btn-lg me-3">
+                                    <i class="fas fa-play me-2"></i>
+                                    شروع نمایش
+                                </button>
+                                <button @click="showTutorial" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-graduation-cap me-2"></i>
+                                    آموزش
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="dna-animation">
+                                <div class="dna-helix">
+                                    <div class="dna-strand" v-for="i in 20" :key="i" :style="{ animationDelay: (i * 0.1) + 's' }"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo Section -->
+            <section id="demo" class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="text-center mb-5">
+                        <i class="fas fa-flask me-2"></i>
+                        نمایش الگوریتم ژنتیک
+                    </h2>
+                    
+                    <!-- Controls -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-sliders-h me-2"></i>
+                                        تنظیمات
+                                    </h5>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">اندازه جمعیت</label>
+                                            <input v-model="populationSize" type="range" class="form-range" min="10" max="100" step="10">
+                                            <small class="text-muted">{{ populationSize }} فرد</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">تعداد نسل</label>
+                                            <input v-model="generations" type="range" class="form-range" min="10" max="200" step="10">
+                                            <small class="text-muted">{{ generations }} نسل</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">احتمال جهش</label>
+                                            <input v-model="mutationRate" type="range" class="form-range" min="0.01" max="0.5" step="0.01">
+                                            <small class="text-muted">{{ (mutationRate * 100).toFixed(0) }}%</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">احتمال ترکیب</label>
+                                            <input v-model="crossoverRate" type="range" class="form-range" min="0.1" max="1" step="0.1">
+                                            <small class="text-muted">{{ (crossoverRate * 100).toFixed(0) }}%</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-play-circle me-2"></i>
+                                        کنترل
+                                    </h5>
+                                    <div class="d-grid gap-2">
+                                        <button @click="startAlgorithm" :disabled="isRunning" class="btn btn-success">
+                                            <i class="fas fa-play me-2"></i>
+                                            شروع
+                                        </button>
+                                        <button @click="pauseAlgorithm" :disabled="!isRunning" class="btn btn-warning">
+                                            <i class="fas fa-pause me-2"></i>
+                                            توقف
+                                        </button>
+                                        <button @click="resetAlgorithm" class="btn btn-secondary">
+                                            <i class="fas fa-redo me-2"></i>
+                                            ریست
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Algorithm Progress -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-chart-line me-2"></i>
+                                        پیشرفت الگوریتم
+                                    </h5>
+                                    <div class="progress mb-3" style="height: 25px;">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                             :style="{ width: progress + '%' }" 
+                                             role="progressbar">
+                                            نسل {{ currentGeneration }} از {{ generations }}
+                                        </div>
+                                    </div>
+                                    <div class="row text-center">
+                                        <div class="col-md-3">
+                                            <div class="stat-card">
+                                                <h4 class="text-primary">{{ bestFitness.toFixed(2) }}</h4>
+                                                <small>بهترین برازندگی</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="stat-card">
+                                                <h4 class="text-success">{{ averageFitness.toFixed(2) }}</h4>
+                                                <small>میانگین برازندگی</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="stat-card">
+                                                <h4 class="text-info">{{ currentGeneration }}</h4>
+                                                <small>نسل فعلی</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="stat-card">
+                                                <h4 class="text-warning">{{ population.length }}</h4>
+                                                <small>اندازه جمعیت</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Population Visualization -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-users me-2"></i>
+                                        نمایش جمعیت
+                                    </h5>
+                                    <div class="population-grid">
+                                        <div v-for="(individual, index) in population" 
+                                             :key="index" 
+                                             class="individual"
+                                             :class="{ 'best': index === bestIndividualIndex }"
+                                             :style="{ 
+                                                 backgroundColor: getFitnessColor(individual.fitness),
+                                                 animationDelay: (index * 0.05) + 's'
+                                             }">
+                                            <div class="individual-genes">
+                                                <span v-for="(gene, geneIndex) in individual.genes" 
+                                                      :key="geneIndex" 
+                                                      class="gene"
+                                                      :class="{ 'mutated': individual.mutated && geneIndex === individual.mutatedGene }">
+                                                    {{ gene }}
+                                                </span>
+                                            </div>
+                                            <div class="individual-fitness">
+                                                {{ individual.fitness.toFixed(2) }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tutorial Section -->
+            <section id="tutorial" class="py-5">
+                <div class="container">
+                    <h2 class="text-center mb-5">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        آموزش الگوریتم ژنتیک
+                    </h2>
+                    
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto">
+                            <div class="accordion" id="tutorialAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            الگوریتم ژنتیک چیست؟
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#tutorialAccordion">
+                                        <div class="accordion-body">
+                                            <p>الگوریتم ژنتیک یک روش بهینه‌سازی الهام گرفته از فرآیند تکامل طبیعی است. این الگوریتم از مفاهیم انتخاب طبیعی، جهش و ترکیب ژنتیکی برای یافتن راه‌حل‌های بهینه استفاده می‌کند.</p>
+                                            <div class="alert alert-info">
+                                                <i class="fas fa-lightbulb me-2"></i>
+                                                <strong>نکته:</strong> الگوریتم ژنتیک برای حل مسائل پیچیده که روش‌های سنتی کارایی ندارند، بسیار مفید است.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                            <i class="fas fa-dna me-2"></i>
+                                            مراحل الگوریتم ژنتیک
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+                                        <div class="accordion-body">
+                                            <ol>
+                                                <li><strong>مقداردهی اولیه:</strong> ایجاد جمعیت اولیه از راه‌حل‌های تصادفی</li>
+                                                <li><strong>ارزیابی برازندگی:</strong> محاسبه کیفیت هر راه‌حل</li>
+                                                <li><strong>انتخاب:</strong> انتخاب والدین بر اساس برازندگی</li>
+                                                <li><strong>ترکیب:</strong> ایجاد فرزندان جدید از والدین</li>
+                                                <li><strong>جهش:</strong> اعمال تغییرات تصادفی</li>
+                                                <li><strong>جایگزینی:</strong> تشکیل نسل جدید</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                            <i class="fas fa-cogs me-2"></i>
+                                            پارامترهای مهم
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+                                        <div class="accordion-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h6>اندازه جمعیت</h6>
+                                                    <p>تعداد افراد در هر نسل. جمعیت بزرگتر تنوع بیشتری ایجاد می‌کند.</p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6>احتمال جهش</h6>
+                                                    <p>احتمال تغییر تصادفی در ژن‌ها. جهش تنوع ژنتیکی را حفظ می‌کند.</p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6>احتمال ترکیب</h6>
+                                                    <p>احتمال ترکیب ژن‌های والدین برای ایجاد فرزند جدید.</p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h6>تعداد نسل</h6>
+                                                    <p>تعداد تکرار الگوریتم. نسل‌های بیشتر شانس یافتن راه‌حل بهتر را افزایش می‌دهد.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-light py-4">
+            <div class="container text-center">
+                <p>&copy; 2024 الگوریتم ژنتیک تعاملی. ساخته شده با ❤️</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
